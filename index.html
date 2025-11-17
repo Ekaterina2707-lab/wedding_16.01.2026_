@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приглашение</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+body{ overflow-x:hidden;  margin:0; font-family:"Playfair Display", serif; background:#f9f5f1; color:#3a3a3a; }
+
+
+
+#video-mobile { display:none; width:auto; height:100%; }
+#video-desktop { display:none; width:100%; height:auto; }
+
+@media(max-width:800px){ #video-mobile{display:block;} }
+@media(min-width:801px){ #video-desktop{display:block;} }
+
+.overlay{ position:fixed; inset:0; background:rgba(255,255,255,0.35); backdrop-filter:blur(1.4px); z-index:-4;}
+
+.container{ max-width:900px; margin:0 auto; padding:130px 20px; text-align:center; position:relative; z-index:5;}
+
+.title-main{ font-size:44px; color:#F5EFE7; margin-bottom:20px; font-weight:600;}
+
+.text-intro{ font-size:22px; line-height:1.7; max-width:720px; margin:0 auto 50px; }
+
+.section-title{
+    font-family:"Playfair Display SC", serif;
+    font-size:38px;
+    margin-top:60px;
+    color:#F5EFE7;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.program{ max-width:650px; margin:0 auto; font-size:20px; line-height:1.8; color:#F5EFE7;}
+
+.palette{ display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:30px;}
+.swatch{ width:90px; height:180px; border-radius:10px;}
+
+.gift-row{ display:flex; justify-content:center; align-items:center; gap:10px; font-size:26px; margin-top:20px; color:#F5EFE7; font-weight:600;}
+.gift-text{ max-width:650px; margin:15px auto; font-size:20px; line-height:1.7; color:#F5EFE7;}
+
+.calendar-box{ width:260px; margin:25px auto 40px; padding:20px; background:rgba(255,255,255,0.55); border-radius:16px; backdrop-filter:blur(4px); border:1px solid rgba(122,92,72,0.25);}
+.calendar-month{ font-size:20px; font-weight:600; color:#F5EFE7; margin-bottom:10px;}
+.calendar-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; font-size:16px;}
+.calendar-grid div{ padding:6px;}
+.circle-date{ border:2px solid #F5EFE7; color:#F5EFE7; font-weight:600; border-radius:50%;}
+
+.time-box{text-align:center;}
+.time-number{ font-size:32px; font-weight:700; color:#F5EFE7; padding:12px 20px; border:2px solid #F5EFE7; border-radius:12px; min-width:70px; }
+.time-label{ margin-top:6px; font-size:16px; color:#F5EFE7; }
+
+
+/* Mobile adjustments: timer and name/title sizing */
+@media(max-width:480px){
+    .time-number{
+        font-size:22px !important;
+        padding:8px 12px !important;
+        min-width:48px !important;
+    }
+    .time-label{
+        font-size:13px !important;
+    }
+    #countdown-clock{
+        gap:8px !important;
+    }
+    .names-title{
+        font-family: 'Playfair Display SC', serif !important;
+        font-size:32px !important;
+        letter-spacing:0.5px !important;
+    }
+    .title-main{
+        font-size:20px !important;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+    }
+}
+
+
+.final-title{
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform: translateY(12px); }
+    to { opacity:1; transform: translateY(0); }
+}
+
+html, body{ overflow-x:hidden;  overscroll-behavior:none; margin:0; padding:0; }
+
+
+#video-mobile, #video-desktop{
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+
+
+body{ overflow-x:hidden; 
+    overflow-x: hidden;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+#video-mobile, #video-desktop{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    object-fit: cover;
+    z-index:-1;
+    filter: brightness(0.88) contrast(1.12) saturate(1.25) sepia(0.08);
+}
+
+#video-mobile { display:none; }
+#video-desktop { display:block; }
+
+@media(max-width:800px){
+    #video-mobile { display:block; }
+    #video-desktop { display:none; }
+}
+
+
+/* Updated text colors */
+body, p, span, li{
+    color:#F5EFE7 !important;
+}
+
+.section-title,
+.names-title,
+.title-main,
+.final-title{
+    color:#E7D7C9 !important;
+}
+
+/* Adjust final message spacing */
+.final-title{
+    margin-top:30px !important;
+}
+
+@media(max-width:800px){
+    .final-title{
+        margin-top:20px !important;
+    }
+}
+
+
+/* Global light text */
+body, p, span, li, h1, h2, h3, h4, h5, h6,
+.section-title, .names-title, .title-main, .final-title,
+.underline, .program-line, .program-time, .program-text {
+    color: #F5EFE7 !important;
+}
+
+/* Light lines */
+.line, hr, .program-line, .underline {
+    border-color: #F5EFE7 !important;
+    background-color: #F5EFE7 !important;
+}
+
+/* Protect calendar colors */
+.calendar-box *, .calendar-month *, .calendar-grid * {
+    color:#F5EFE7 !important;
+}
+
+/* Raise final title */
+.final-title{
+    margin-top: -5px !important;
+}
+
+
+/* --- User requested minimal visual fixes --- */
+.circle-date{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:2px solid #F5EFE7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#F5EFE7;
+    box-sizing:border-box;
+    margin:auto;
+}
+
+.schedule-line{height:2px;background:#F5EFE7 !important;margin:6px auto 10px;}
+
+.final-title{
+    margin-top:-25px !important;
+}
+
+.svadbu{
+    font-style: italic !important;
+    font-weight:600 !important;
+}
+
+
+.line-l, .line-r {
+    color:#F5EFE7;
+    font-weight:300;
+    font-size:26px;
+    padding:0 6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop playsinline id="video-mobile"><source src="bg-mobile.mp4" type="video/mp4"></video>
+<video autoplay muted loop playsinline id="video-desktop"><source src="bg-desktop.mp4" type="video/mp4"></video>
+
+<div class="overlay"></div>
+
+<div class="container">
+
+
+<div style="
+    font-family: 'Playfair Display SC', serif;
+    font-size: 58px;
+    color:#E7D7C9;
+    margin-bottom: 20px;
+    font-weight: 400;
+">
+<span style="color:#F5EFE7;">Анна & Егор</span>
+</div>
+<div class="title-main">Дорогие родные и друзья</div>
+
+<div class="text-intro">
+Мы рады пригласить вас на нашу 
+<span style="font-style:italic;font-weight:600;color:#F5EFE7;">свадьбу</span>
+ — особенный день, который мы хотим разделить с самыми близкими.
+Ваше присутствие сделает этот момент ещё более тёплым и светлым.
+</div>
+
+<div class="section-title">Дата свадьбы</div>
+<div style="font-size:28px; color:#F5EFE7; font-weight:600; margin-top:10px;"><span style="color:#F5EFE7;">16 января 2026</span></div>
+
+<div class="calendar-box">
+    <div class="calendar-month">Январь 2026</div>
+    <div class="calendar-grid">
+        <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+        <div></div><div></div><div></div><div>1</div><div>2</div><div>3</div><div>4</div>
+        <div>5</div><div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div>
+        <div>12</div><div>13</div><div>14</div><div>15</div>
+        <div class="circle-date">16</div>
+        <div>17</div><div>18</div>
+        <div>19</div><div>20</div><div>21</div><div>22</div><div>23</div>
+        <div>24</div><div>25</div><div>26</div><div>27</div><div>28</div><div>29</div><div>30</div>
+        <div>31</div>
+    </div>
+</div>
+
+<div class="section-title">До нашего дня осталось</div>
+
+<div id="countdown-clock" style="display:flex; justify-content:center; gap:18px; margin-top:20px;">
+    <div class="time-box"><div class="time-number" id="cd-days">00</div><div class="time-label">дней</div></div>
+    <div class="time-box"><div class="time-number" id="cd-hours">00</div><div class="time-label">часов</div></div>
+    <div class="time-box"><div class="time-number" id="cd-minutes">00</div><div class="time-label">минут</div></div>
+    <div class="time-box"><div class="time-number" id="cd-seconds">00</div><div class="time-label">секунд</div></div>
+</div>
+
+<script>
+const weddingDate = new Date("2026-01-16T00:00:00");
+function updateClock(){
+    const now=new Date();
+    const diff=weddingDate-now;
+    if(diff<=0){
+        document.getElementById("countdown-clock").innerHTML="<div style='font-size:32px; font-weight:600; color:#F5EFE7;'>Сегодня ❤️</div>";
+        return;
+    }
+    const days=Math.floor(diff/(1000*60*60*24));
+    const hours=Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const minutes=Math.floor((diff%(1000*60*60))/(1000*60));
+    const seconds=Math.floor((diff%(1000*60))/1000);
+
+    document.getElementById("cd-days").innerText=String(days).padStart(2,"0");
+    document.getElementById("cd-hours").innerText=String(hours).padStart(2,"0");
+    document.getElementById("cd-minutes").innerText=String(minutes).padStart(2,"0");
+    document.getElementById("cd-seconds").innerText=String(seconds).padStart(2,"0");
+}
+setInterval(updateClock,1000); updateClock();
+</script>
+
+
+<div class="section-title">Программа дня</div>
+
+<style>
+.schedule-item{
+    margin:30px 0;
+}
+.schedule-time{font-size:26px;color:#F5EFE7 !important;font-weight:600;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:10px;}
+.schedule-line{height:2px;background:#F5EFE7 !important;margin:6px auto 10px;}
+.schedule-text{font-size:20px;color:#F5EFE7 !important;margin-top:10px;}
+
+/* Mobile adjustments: timer and name/title sizing */
+@media(max-width:480px){
+    .time-number{
+        font-size:22px !important;
+        padding:8px 12px !important;
+        min-width:48px !important;
+    }
+    .time-label{
+        font-size:13px !important;
+    }
+    #countdown-clock{
+        gap:8px !important;
+    }
+    .names-title{
+        font-family: 'Playfair Display SC', serif !important;
+        font-size:32px !important;
+        letter-spacing:0.5px !important;
+    }
+    .title-main{
+        font-size:20px !important;
+        white-space:nowrap;
+        overflow:hidden;
+        text-overflow:ellipsis;
+    }
+}
+
+
+.final-title{
+    animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform: translateY(12px); }
+    to { opacity:1; transform: translateY(0); }
+}
+
+html, body{ overflow-x:hidden;  overscroll-behavior:none; margin:0; padding:0; }
+
+
+#video-mobile, #video-desktop{
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-1;
+}
+
+
+body{ overflow-x:hidden; 
+    overflow-x: hidden;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+#video-mobile, #video-desktop{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    object-fit: cover;
+    z-index:-1;
+    filter: brightness(0.88) contrast(1.12) saturate(1.25) sepia(0.08);
+}
+
+#video-mobile { display:none; }
+#video-desktop { display:block; }
+
+@media(max-width:800px){
+    #video-mobile { display:block; }
+    #video-desktop { display:none; }
+}
+
+
+/* Updated text colors */
+body, p, span, li{
+    color:#F5EFE7 !important;
+}
+
+.section-title,
+.names-title,
+.title-main,
+.final-title{
+    color:#E7D7C9 !important;
+}
+
+/* Adjust final message spacing */
+.final-title{
+    margin-top:30px !important;
+}
+
+@media(max-width:800px){
+    .final-title{
+        margin-top:20px !important;
+    }
+}
+
+
+/* Global light text */
+body, p, span, li, h1, h2, h3, h4, h5, h6,
+.section-title, .names-title, .title-main, .final-title,
+.underline, .program-line, .program-time, .program-text {
+    color: #F5EFE7 !important;
+}
+
+/* Light lines */
+.line, hr, .program-line, .underline {
+    border-color: #F5EFE7 !important;
+    background-color: #F5EFE7 !important;
+}
+
+/* Protect calendar colors */
+.calendar-box *, .calendar-month *, .calendar-grid * {
+    color:#F5EFE7 !important;
+}
+
+/* Raise final title */
+.final-title{
+    margin-top: -5px !important;
+}
+
+
+/* --- User requested minimal visual fixes --- */
+.circle-date{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:2px solid #F5EFE7;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#F5EFE7;
+    box-sizing:border-box;
+    margin:auto;
+}
+
+.schedule-line{height:2px;background:#F5EFE7 !important;margin:6px auto 10px;}
+
+.final-title{
+    margin-top:-25px !important;
+}
+
+.svadbu{
+    font-style: italic !important;
+    font-weight:600 !important;
+}
+
+
+.line-l, .line-r {
+    color:#F5EFE7;
+    font-weight:300;
+    font-size:26px;
+    padding:0 6px;
+}
+
+</style>
+
+<div class="program">
+    <div class="schedule-item">
+        <div class="schedule-time"><div class="schedule-line"></div>16:30<div class="schedule-line"></div></div>
+        <div class="schedule-text">сбор гостей</div>
+    </div>
+    <div class="schedule-item">
+        <div class="schedule-time"><div class="schedule-line"></div>17:00<div class="schedule-line"></div></div>
+        <div class="schedule-text">торжественная церемония</div>
+    </div>
+    <div class="schedule-item">
+        <div class="schedule-time"><div class="schedule-line"></div>17:30<div class="schedule-line"></div></div>
+        <div class="schedule-text">фотосессия / фуршет</div>
+    </div>
+    <div class="schedule-item">
+        <div class="schedule-time"><div class="schedule-line"></div>18:00<div class="schedule-line"></div></div>
+        <div class="schedule-text">банкет</div>
+    </div>
+    <div class="schedule-item">
+        <div class="schedule-time"><div class="schedule-line"></div>21:00<div class="schedule-line"></div></div>
+        <div class="schedule-text">свадебный торт</div>
+    </div>
+    <div class="schedule-item">
+        <div class="schedule-time"><div class="schedule-line"></div>23:00<div class="schedule-line"></div></div>
+        <div class="schedule-text">завершение торжества</div>
+    </div>
+</div>
+<div class="section-title">Дресс‑код</div>
+<p style="font-size:22px; color:#F5EFE7; margin-top:8px;">Стиль: classic</p>
+<p style="font-size:20px; color:#F5EFE7; margin-top:4px;">Цветовая палитра</p>
+
+<div class="palette">
+<div class="swatch" style="background:#0b090c;"></div>
+<div class="swatch" style="background:#50311d;"></div>
+<div class="swatch" style="background:#806248;"></div>
+<div class="swatch" style="background:#a5907b;"></div>
+<div class="swatch" style="background:#d4cabc;"></div>
+<div class="swatch" style="background:#0f3d2e;"></div>
+</div>
+
+<div class="section-title">Подсказка</div>
+<div class="gift-row">Что подарить?
+<img src="gift.png" width="60">
+</div>
+<div class="gift-text">
+<span style="color:#F5EFE7;">В качестве подарка будем рады вкладу в бюджет нашей семьи.</span><br>
+Он поможет воплотить нашу мечту в реальность.
+</div>
+
+<div class="section-title">Как добраться</div>
+<p style="font-size:20px; color:#F5EFE7; max-width:650px; margin:10px auto 25px;">
+Владимир, ул. Большая Московская, д. 44Б
+</p>
+
+<div style="margin:0 auto; max-width:700px;">
+<iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A6b4e6b82fcd0f68dc0105f7b84bfb8b4ab0e4d2dbabbbece48a4dcff7aebfa17&source=constructor"
+width="100%" height="350" frameborder="0" style="border-radius:12px;"></iframe>
+</div>
+
+</div>
+
+<div class="section-title final-title" style="text-align:center; margin-top:60px;">
+    Будем рады вас видеть!
+</div>
+
+</body>
+</html>
